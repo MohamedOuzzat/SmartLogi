@@ -1,0 +1,314 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.0.3 Chrome/140.0.7339.249 Electron/38.7.0 Safari/537.36" version="29.0.3" pages="3">
+  <diagram name="Diagramme de classes" id="class-page">
+    <mxGraphModel dx="873" dy="573" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_zone" value="Zone" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="220" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="c_zone_t" value="+ id : int &lt;&lt;PK&gt;&gt;&lt;br&gt;+ nom : str&lt;br&gt;+ code_postal : str &lt;&lt;unique&gt;&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;html=1;whiteSpace=wrap;" parent="c_zone" vertex="1">
+          <mxGeometry y="26" width="220" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c_livreur" value="Livreur" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="40" y="260" width="220" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="c_livreur_t" value="+ id : int &lt;&lt;PK&gt;&gt;&lt;br&gt;+ nom : str&lt;br&gt;+ prenom : str&lt;br&gt;+ telephone : str&lt;br&gt;+ vehicule : str&lt;br&gt;+ id_zone : int &lt;&lt;FK&gt;&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;html=1;whiteSpace=wrap;" parent="c_livreur" vertex="1">
+          <mxGeometry y="26" width="220" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c_colis" value="Colis" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="380" y="120" width="300" height="268" as="geometry" />
+        </mxCell>
+        <mxCell id="c_colis_t" value="+ id : int &lt;&lt;PK&gt;&gt;&lt;br&gt;+ numero_suivi : str &lt;&lt;unique&gt;&gt;&lt;br&gt;+ description : str&lt;br&gt;+ poids : Decimal (&gt; 0, 2 décimales)&lt;br&gt;+ statut : Statut&lt;br&gt;+ priorite : Priorite&lt;br&gt;+ ville_destination : str&lt;br&gt;+ date_creation : datetime&lt;br&gt;+ chemin_preuve_livraison : str [0..1]&lt;br&gt;+ id_client_expediteur : int &lt;&lt;FK&gt;&gt;&lt;br&gt;+ id_destinataire : int &lt;&lt;FK&gt;&gt;&lt;br&gt;+ id_zone : int &lt;&lt;FK&gt;&gt;&lt;br&gt;+ id_livreur : int [0..1] &lt;&lt;FK&gt;&gt;" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;html=1;whiteSpace=wrap;" parent="c_colis" vertex="1">
+          <mxGeometry y="26" width="300" height="242" as="geometry" />
+        </mxCell>
+        <mxCell id="c_client" value="ClientExpediteur" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="800" y="40" width="240" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="c_client_t" value="+ id : int &lt;&lt;PK&gt;&gt;&lt;br&gt;+ nom : str&lt;br&gt;+ prenom : str&lt;br&gt;+ email : str &lt;&lt;unique&gt;&gt;&lt;br&gt;+ telephone : str&lt;br&gt;+ adresse : str" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;html=1;whiteSpace=wrap;" parent="c_client" vertex="1">
+          <mxGeometry y="26" width="240" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c_dest" value="Destinataire" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="800" y="240" width="240" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="c_dest_t" value="+ id : int &lt;&lt;PK&gt;&gt;&lt;br&gt;+ nom : str&lt;br&gt;+ prenom : str&lt;br&gt;+ email : str&lt;br&gt;+ telephone : str&lt;br&gt;+ adresse : str" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;html=1;whiteSpace=wrap;" parent="c_dest" vertex="1">
+          <mxGeometry y="26" width="240" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c_hist" value="HistoriqueLivraison" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="380" y="480" width="300" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c_hist_t" value="+ id : int &lt;&lt;PK&gt;&gt;&lt;br&gt;+ id_colis : int &lt;&lt;FK&gt;&gt;&lt;br&gt;+ statut : Statut&lt;br&gt;+ date_changement : datetime&lt;br&gt;+ commentaire : str [0..1]" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;html=1;whiteSpace=wrap;" parent="c_hist" vertex="1">
+          <mxGeometry y="26" width="300" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="c_statut" value="«enumeration» Statut" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="800" y="440" width="180" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c_statut_t" value="CREE&lt;br&gt;COLLECTE&lt;br&gt;EN_STOCK&lt;br&gt;EN_TRANSIT&lt;br&gt;LIVRE" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;html=1;whiteSpace=wrap;" parent="c_statut" vertex="1">
+          <mxGeometry y="26" width="180" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="c_prio" value="«enumeration» Priorite" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="800" y="610" width="180" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="c_prio_t" value="BASSE&lt;br&gt;NORMALE&lt;br&gt;HAUTE" style="text;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;html=1;whiteSpace=wrap;" parent="c_prio" vertex="1">
+          <mxGeometry y="26" width="180" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_zone_livreur" value="1 couvre 0..*" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;" parent="1" source="c_zone" target="c_livreur" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_zone_colis" value="1 zone de livraison 0..*" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;" parent="1" source="c_zone" target="c_colis" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="84" />
+              <mxPoint x="320" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_client_colis" value="1 expédie 0..*" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;" parent="1" source="c_client" target="c_colis" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="111" />
+              <mxPoint x="740" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dest_colis" value="1 reçoit 0..*" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;" parent="1" source="c_dest" target="c_colis" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="311" />
+              <mxPoint x="740" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_livreur_colis" value="0..1 est affecté à 0..*" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;" parent="1" source="c_livreur" target="c_colis" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="331" />
+              <mxPoint x="320" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_colis_hist" value="1 historique 1..*" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=diamondThin;startFill=1;endArrow=none;startSize=14;" parent="1" source="c_colis" target="c_hist" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_colis_statut" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" parent="1" source="c_colis" target="c_statut" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="420" />
+              <mxPoint x="720" y="502" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_colis_prio" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" parent="1" source="c_colis" target="c_prio" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="400" />
+              <mxPoint x="700" y="654" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_hist_statut" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" parent="1" source="c_hist" target="c_statut" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="560" />
+              <mxPoint x="740" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Cycle de vie du colis" id="state-page">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s_start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="205" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s_cree" value="&lt;b&gt;CREE&lt;/b&gt;&lt;hr&gt;Modifiable : description, poids, ville, destinataire, zone, priorité&lt;br&gt;Suppression autorisée (avec historique)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="140" y="150" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s_collecte" value="&lt;b&gt;COLLECTE&lt;/b&gt;&lt;hr&gt;Priorité modifiable&lt;br&gt;Livreur assigné obligatoire" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="460" y="150" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s_stock" value="&lt;b&gt;EN_STOCK&lt;/b&gt;&lt;hr&gt;Priorité modifiable" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="780" y="150" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s_transit" value="&lt;b&gt;EN_TRANSIT&lt;/b&gt;&lt;hr&gt;Dépôt de la preuve (JPEG, PNG ou PDF, 5 Mo max)&lt;br&gt;Un nouveau dépôt remplace l&#39;ancien" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="150" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s_livre" value="&lt;b&gt;LIVRE&lt;/b&gt;&lt;hr&gt;Aucune modification possible" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="150" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1660" y="205" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t0" value="création (sans livreur)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="s_start" target="s_cree">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="livreur assigné avance le statut" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="s_cree" target="s_collecte">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="livreur assigné" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="s_collecte" target="s_stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="livreur assigné" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="s_stock" target="s_transit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="preuve déposée" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="s_transit" target="s_livre">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="s_livre" target="s_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sn1" value="Affectation / réaffectation possible uniquement aux statuts CREE, COLLECTE et EN_STOCK, à un livreur de la zone du colis. Changer la zone d&#39;un colis affecté annule son affectation." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff9c4;strokeColor=#b8a800;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="140" y="360" width="440" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sn2" value="Aucun retour en arrière, aucun saut. Chaque transition, affectation et annulation d&#39;affectation ajoute une ligne d&#39;historique dans la même transaction (rollback en cas d&#39;échec)." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff9c4;strokeColor=#b8a800;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="640" y="360" width="440" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Architecture" id="arch-page">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a_title" value="Module colis : Router → Service → Repository → Base de données" style="text;html=1;fontStyle=1;fontSize=16;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a_zone" value="«interface»&lt;br&gt;ZoneService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="260" y="60" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_livreur" value="«interface»&lt;br&gt;LivreurService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="60" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_client" value="«interface»&lt;br&gt;ClientService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="60" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_dest" value="«interface»&lt;br&gt;DestinataireService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="710" y="60" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_histsvc" value="«interface»&lt;br&gt;HistoriqueService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="880" y="60" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_router" value="&lt;b&gt;ColisRouter&lt;/b&gt;&lt;br&gt;router.py&lt;br&gt;HTTP uniquement" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_svc" value="«interface»&lt;br&gt;&lt;b&gt;ColisService&lt;/b&gt;&lt;br&gt;service.py (abstraite)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="250" y="200" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_impl" value="&lt;b&gt;ColisServiceImpl&lt;/b&gt;&lt;br&gt;service_impl.py&lt;br&gt;règles métier + transaction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="460" y="200" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_repo" value="&lt;b&gt;ColisRepository&lt;/b&gt;&lt;br&gt;repository.py&lt;br&gt;accès aux données" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="690" y="200" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_db" value="Base de données&lt;br&gt;(SQLAlchemy + Alembic)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="900" y="190" width="130" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a_mapper" value="&lt;b&gt;ColisMapper&lt;/b&gt;&lt;br&gt;mapper.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="460" y="340" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a_models" value="&lt;b&gt;Colis&lt;/b&gt;&lt;br&gt;models.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="690" y="340" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a_schemas" value="&lt;b&gt;ColisSchemas&lt;/b&gt;&lt;br&gt;schemas.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a_deps" value="&lt;b&gt;dependencies.py&lt;/b&gt;&lt;br&gt;Depends() : session, repository, service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="340" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_core" value="core" style="swimlane;fontStyle=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="990" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="a_sdms" value="SDMSException" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" vertex="1" parent="a_core">
+          <mxGeometry x="210" y="60" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_cexc" value="ColisExceptions&lt;br&gt;(exceptions.py)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="a_core">
+          <mxGeometry x="210" y="130" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_handlers" value="exception_handlers.py&lt;br&gt;404 / 403 / 409 / 422 / 500" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" vertex="1" parent="a_core">
+          <mxGeometry x="450" y="60" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_pag" value="pagination" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" vertex="1" parent="a_core">
+          <mxGeometry x="700" y="60" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_cfg" value="config (.env), database, logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" vertex="1" parent="a_core">
+          <mxGeometry x="450" y="130" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ar1" value="Depends()" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="a_router" target="a_svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ar2" value="implémente" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=block;endFill=0;" edge="1" parent="1" source="a_impl" target="a_svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ar3" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="a_impl" target="a_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ar4" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="a_repo" target="a_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ar5" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="a_impl" target="a_mapper">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ar6" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;" edge="1" parent="1" source="a_repo" target="a_models">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ar7" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="a_router" target="a_schemas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ar8" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="a_deps" target="a_svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ar9" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="a_impl" target="a_zone">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="150" />
+              <mxPoint x="325" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar10" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="a_impl" target="a_livreur">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="150" />
+              <mxPoint x="475" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar11" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="a_impl" target="a_client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="150" />
+              <mxPoint x="625" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar12" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="a_impl" target="a_dest">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="150" />
+              <mxPoint x="785" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar13" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="a_impl" target="a_histsvc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="150" />
+              <mxPoint x="955" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar14" value="hérite" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;" edge="1" parent="a_core" source="a_cexc" target="a_sdms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ar15" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;" edge="1" parent="a_core" source="a_handlers" target="a_sdms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
