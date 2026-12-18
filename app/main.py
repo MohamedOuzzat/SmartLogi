@@ -3,11 +3,12 @@ from fastapi import FastAPI
 import app.models  # noqa: F401  (registers all tables)
 from app.core.exception_handlers import register_exception_handlers
 from app.core.logging import setup_logging
-
-# TODO: uncomment each router (here and in the loop below) once it is written
-# from app.modules.colis.router import clients_router, livreurs_router, suivi_router
-# from app.modules.colis.router import router as colis_router
-# from app.modules.zones.router import router as zones_router
+from app.modules.clients.router import router as clients_crud_router
+from app.modules.colis.router import clients_router, livreurs_router, suivi_router
+from app.modules.colis.router import router as colis_router
+from app.modules.destinataires.router import router as destinataires_router
+from app.modules.livreurs.router import router as livreurs_crud_router
+from app.modules.zones.router import router as zones_router
 
 setup_logging()
 
@@ -19,8 +20,17 @@ app = FastAPI(
 
 register_exception_handlers(app)
 
-# for r in (zones_router, colis_router, clients_router, livreurs_router, suivi_router):
-#     app.include_router(r)
+for r in (
+    zones_router,
+    livreurs_crud_router,
+    clients_crud_router,
+    destinataires_router,
+    colis_router,
+    clients_router,
+    livreurs_router,
+    suivi_router,
+):
+    app.include_router(r)
 
 
 @app.get("/health", tags=["Health"])
