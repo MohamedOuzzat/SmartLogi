@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 
 from app.core.database import transaction
+from app.core.logging import logger
 from app.core.pagination import PageParams, paginate
 from app.modules.clients.service import ClientExpediteurService
 from app.modules.colis import storage
@@ -79,6 +80,8 @@ class ColisServiceImpl(ColisService):
                                         statut=StatutColis.CREE, livreur_id=None))
             colis.numero_suivi = generate_numero_suivi(colis.id)   # id exists after flush
             self.repo.add_historique(colis.id, StatutColis.CREE, "Parcel created")
+        logger.info("Parcel %s created (client=%s, zone=%s)", colis.numero_suivi, client_id,
+                    data.zone_id)
         return colis
 
     # ---------- update / delete ----------
@@ -109,6 +112,7 @@ class ColisServiceImpl(ColisService):
                 raise ColisNotModifiable("Only a parcel at CREE can be deleted")
             path = colis.chemin_preuve_livraison
             self.repo.delete(colis)   # history is deleted by cascade
+        logger.info("Parcel %s deleted", colis_id)
         storage.delete_file(path)
 
     # ---------- assignment ----------
@@ -122,6 +126,7 @@ class ColisServiceImpl(ColisService):
                 raise LivreurOutOfZone(livreur_id, colis.zone_id)
             colis.livreur_id = livreur_id
             self.repo.add_historique(colis.id, colis.statut, f"Assigned to driver {livreur_id}")
+        logger.info("Parcel %s assigned to driver %s", colis.id, livreur_id)
         return colis
 
     def unassign(self, colis_id: int) -> Colis:
@@ -132,6 +137,7 @@ class ColisServiceImpl(ColisService):
             if colis.livreur_id is None:
                 raise ColisNotModifiable("This parcel has no driver")
             self._unassign(colis, reason="manual")
+        logger.info("Parcel %s unassigned", colis.id)
         return colis
 
     def _unassign(self, colis: Colis, reason: str) -> None:
@@ -153,8 +159,11 @@ class ColisServiceImpl(ColisService):
                 raise LivreurNotAssigned(livreur_id, colis.id)
             if next_statut == StatutColis.LIVRE and not colis.chemin_preuve_livraison:
                 raise ProofMissing()
+            previous = colis.statut
             colis.statut = next_statut
             self.repo.add_historique(colis.id, next_statut, commentaire)
+        logger.info("Parcel %s status %s -> %s (driver %s)", colis.id, previous.value,
+                    next_statut.value, livreur_id)
         return colis
 
     def upload_proof(self, colis_id: int, livreur_id: int, content: bytes) -> Colis:

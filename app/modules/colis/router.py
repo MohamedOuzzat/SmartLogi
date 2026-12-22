@@ -1,7 +1,8 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Query, UploadFile, status
-
+from fastapi import Depends
+from app.modules.auth.dependencies import own_client_or_manager, own_livreur_or_manager, require_roles
 from app.core.pagination import Page, PageParams, build_page, page_params
 from app.modules.colis.dependencies import ColisServiceDep
 from app.modules.colis.enums import PrioriteColis, StatutColis
@@ -18,7 +19,9 @@ from app.modules.colis.schemas import (
 PageDep = Annotated[PageParams, Depends(page_params)]
 
 # ----- client expediteur -----
-clients_router = APIRouter(prefix="/clients/{client_id}/colis", tags=["Client expediteur"])
+clients_router = APIRouter(prefix="/clients/{client_id}/colis", tags=["Client expediteur"],
+                           dependencies=[Depends(own_client_or_manager)])
+
 
 
 @clients_router.post("", response_model=ColisResponse, status_code=status.HTTP_201_CREATED)
@@ -43,7 +46,8 @@ def track(numero_suivi: str, service: ColisServiceDep):
 
 
 # ----- livreur -----
-livreurs_router = APIRouter(prefix="/livreurs/{livreur_id}/colis", tags=["Livreur"])
+livreurs_router = APIRouter(prefix="/livreurs/{livreur_id}/colis", tags=["Livreur"],
+                            dependencies=[Depends(own_livreur_or_manager)])
 
 
 @livreurs_router.get("", response_model=Page[ColisResponse])
@@ -70,7 +74,8 @@ async def upload_proof(livreur_id: int, colis_id: int, service: ColisServiceDep,
 
 
 # ----- gestionnaire -----
-router = APIRouter(prefix="/colis", tags=["Gestionnaire - colis"])
+router = APIRouter(prefix="/colis", tags=["Gestionnaire - colis"],
+                   dependencies=[Depends(require_roles("GESTIONNAIRE"))])
 
 
 @router.get("", response_model=Page[ColisResponse])

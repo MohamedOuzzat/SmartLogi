@@ -2,15 +2,17 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
 
+from app.modules.auth.dependencies import current_user, require_roles
 from app.core.pagination import Page, PageParams, build_page, page_params
 from app.modules.zones.dependencies import ZoneServiceDep
 from app.modules.zones.mapper import ZoneMapper
 from app.modules.zones.schemas import ZoneCreate, ZoneResponse, ZoneUpdate
 
-router = APIRouter(prefix="/zones", tags=["Zones"])
+router = APIRouter(prefix="/zones", tags=["Zones"], dependencies=[Depends(current_user)])
 
 
-@router.post("", response_model=ZoneResponse, status_code=status.HTTP_201_CREATED)
+@router.post("", response_model=ZoneResponse, status_code=status.HTTP_201_CREATED,
+             dependencies=[Depends(require_roles("GESTIONNAIRE"))])
 def create_zone(data: ZoneCreate, service: ZoneServiceDep):
     return ZoneMapper.to_response(service.create(data))
 
@@ -30,11 +32,12 @@ def get_zone(zone_id: int, service: ZoneServiceDep):
     return ZoneMapper.to_response(service.get(zone_id))
 
 
-@router.patch("/{zone_id}", response_model=ZoneResponse)
+@router.patch("/{zone_id}", response_model=ZoneResponse, dependencies=[Depends(require_roles("GESTIONNAIRE"))])
 def update_zone(zone_id: int, data: ZoneUpdate, service: ZoneServiceDep):
     return ZoneMapper.to_response(service.update(zone_id, data))
 
 
-@router.delete("/{zone_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/{zone_id}", status_code=status.HTTP_204_NO_CONTENT,
+               dependencies=[Depends(require_roles("GESTIONNAIRE"))])
 def delete_zone(zone_id: int, service: ZoneServiceDep):
     service.delete(zone_id)

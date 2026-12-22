@@ -9,6 +9,7 @@ from app.modules.colis.router import router as colis_router
 from app.modules.destinataires.router import router as destinataires_router
 from app.modules.livreurs.router import router as livreurs_crud_router
 from app.modules.zones.router import router as zones_router
+from app.modules.auth.router import router as auth_router
 
 setup_logging()
 
@@ -19,6 +20,7 @@ app = FastAPI(
 )
 
 register_exception_handlers(app)
+app.include_router(auth_router)
 
 for r in (
     zones_router,

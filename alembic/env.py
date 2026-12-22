@@ -6,7 +6,12 @@ from sqlalchemy import pool
 from alembic import context
 from app.core.config import settings
 from app.models import Base
-
+from app.modules.user.models import User 
+from app.modules.colis.models import Colis
+from app.modules.livreurs.models import Livreur 
+from app.modules.destinataires.models import Destinataire 
+from app.modules.clients.models import ClientExpediteur 
+from app.modules.historique.models import HistoriqueLivraison
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)  # URL comes from .env
 

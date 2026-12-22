@@ -2,12 +2,14 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
 
+from app.modules.auth.dependencies import require_roles
 from app.core.pagination import Page, PageParams, build_page, page_params
 from app.modules.destinataires.dependencies import DestinataireServiceDep
 from app.modules.destinataires.mapper import DestinataireMapper
 from app.modules.destinataires.schemas import DestinataireCreate, DestinataireResponse, DestinataireUpdate
 
-router = APIRouter(prefix="/destinataires", tags=["Gestionnaire - destinataires"])
+router = APIRouter(prefix="/destinataires", tags=["Gestionnaire - destinataires"],
+                   dependencies=[Depends(require_roles("GESTIONNAIRE"))])
 
 
 @router.post("", response_model=DestinataireResponse, status_code=status.HTTP_201_CREATED)

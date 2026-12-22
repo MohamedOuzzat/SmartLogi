@@ -6,3 +6,4 @@ from app.modules.destinataires.models import Destinataire  # noqa: F401
 from app.modules.historique.models import HistoriqueLivraison  # noqa: F401
 from app.modules.livreurs.models import Livreur  # noqa: F401
 from app.modules.zones.models import Zone  # noqa: F401
+from app.modules.user.models import User
