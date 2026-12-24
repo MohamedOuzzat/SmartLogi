@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "uploads/preuves"
     MAX_PROOF_SIZE_MB: int = 5
     LOG_LEVEL: str = "INFO"
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "openai/gpt-oss-20b"
 
 
 settings = Settings()

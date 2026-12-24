@@ -14,3 +14,8 @@ class ClientInUse(ConflictException):
 class EmailAlreadyUsed(ConflictException):
     def __init__(self, email: str):
         super().__init__(f"Email {email} is already used")
+
+
+class ClientHasAccount(ConflictException):
+    def __init__(self, entity_id: int):
+        super().__init__(f"Client {entity_id} is linked to a user account and cannot be deleted")

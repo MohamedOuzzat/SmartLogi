@@ -43,6 +43,14 @@ class HistoriqueResponse(BaseModel):
     commentaire: str | None
 
 
+class SuiviEtape(BaseModel):
+    """Public tracking: only the status and its date, no internal comment."""
+    model_config = ConfigDict(from_attributes=True)
+
+    statut: StatutColis
+    date_changement: datetime
+
+
 class ColisResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

@@ -15,3 +15,5 @@ class Livreur(Base):
     zone_id: Mapped[int] = mapped_column(ForeignKey("zones.id", ondelete="RESTRICT"))
 
     zone: Mapped["Zone"] = relationship(back_populates="livreurs")  # noqa: F821
+    compte: Mapped["Utilisateur | None"] = relationship(  # noqa: F821
+        back_populates="livreur", uselist=False, passive_deletes="all")

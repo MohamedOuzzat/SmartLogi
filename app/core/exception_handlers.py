@@ -21,14 +21,6 @@ def error_body(status_code: int, error_code: str, message: str,
     }
 
 
-async def sdms_exception_handler(request: Request, exc: SDMSException):
-    return JSONResponse(
-        status_code=exc.status_code,
-        content=error_body(exc.status_code, exc.error_code, exc.message,
-                           request.url.path, exc.details),
-    )
-
-
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
     details = [
         {"field": ".".join(str(p) for p in err["loc"]), "message": err["msg"]}
@@ -55,3 +47,13 @@ def register_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(SDMSException, sdms_exception_handler)
     app.add_exception_handler(RequestValidationError, validation_exception_handler)
     app.add_exception_handler(Exception, unhandled_exception_handler)
+
+
+async def sdms_exception_handler(request: Request, exc: SDMSException):
+    headers = {"WWW-Authenticate": "Bearer"} if exc.status_code == 401 else None
+    return JSONResponse(
+        status_code=exc.status_code,
+        content=error_body(exc.status_code, exc.error_code, exc.message,
+                           request.url.path, exc.details),
+        headers=headers,
+    )

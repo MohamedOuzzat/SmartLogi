@@ -10,8 +10,9 @@ def hash_password(p): return pwd.hash(p)
 def verify_password(p, h): return pwd.verify(p, h)
 
 def create_token(user_id: int, role: str) -> str:
-    exp = datetime.now(timezone.utc) + timedelta(minutes=settings.jwt_expire_minutes)
-    return jwt.encode({"sub": str(user_id), "role": role, "exp": exp},
+    now = datetime.now(timezone.utc)
+    exp = now + timedelta(minutes=settings.jwt_expire_minutes)
+    return jwt.encode({"sub": str(user_id), "role": role, "iat": now, "exp": exp},
                       settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
 
 def decode_token(token: str) -> dict:

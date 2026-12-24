@@ -4,7 +4,8 @@ from sqlalchemy.orm import Session
 from app.core.database import transaction
 from app.core.pagination import PageParams, paginate
 from app.modules.colis.service import ColisUsageService
-from app.modules.livreurs.exceptions import LivreurHasActiveParcels, LivreurInUse, LivreurNotFound
+from app.modules.livreurs.exceptions import (
+    LivreurHasAccount, LivreurHasActiveParcels, LivreurInUse, LivreurNotFound)
 from app.modules.livreurs.mapper import LivreurMapper
 from app.modules.livreurs.models import Livreur
 from app.modules.livreurs.repository import LivreurRepository
@@ -54,6 +55,8 @@ class LivreurServiceImpl(LivreurService):
 
     def delete(self, entity_id: int) -> None:
         livreur = self.get(entity_id)
+        if livreur.compte is not None:
+            raise LivreurHasAccount(livreur.id)
         if self.colis_usage.exists_for_livreur(livreur.id):
             raise LivreurInUse(livreur.id)
         with transaction(self.db):

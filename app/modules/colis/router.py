@@ -14,6 +14,7 @@ from app.modules.colis.schemas import (
     ColisUpdate,
     HistoriqueResponse,
     StatutUpdate,
+    SuiviEtape,
 )
 
 PageDep = Annotated[PageParams, Depends(page_params)]
@@ -40,9 +41,9 @@ def list_client_colis(client_id: int, service: ColisServiceDep, params: PageDep,
 suivi_router = APIRouter(prefix="/suivi", tags=["Destinataire"])
 
 
-@suivi_router.get("/{numero_suivi}", response_model=list[HistoriqueResponse])
+@suivi_router.get("/{numero_suivi}", response_model=list[SuiviEtape])
 def track(numero_suivi: str, service: ColisServiceDep):
-    return ColisMapper.to_historique(service.get_by_numero(numero_suivi))
+    return ColisMapper.to_suivi(service.get_by_numero(numero_suivi))
 
 
 # ----- livreur -----

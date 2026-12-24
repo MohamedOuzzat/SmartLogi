@@ -14,3 +14,8 @@ class LivreurHasActiveParcels(ConflictException):
 class LivreurInUse(ConflictException):
     def __init__(self, livreur_id: int):
         super().__init__(f"Driver {livreur_id} is linked to parcels and cannot be deleted")
+
+
+class LivreurHasAccount(ConflictException):
+    def __init__(self, livreur_id: int):
+        super().__init__(f"Driver {livreur_id} is linked to a user account and cannot be deleted")

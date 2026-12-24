@@ -28,3 +28,14 @@ class ForbiddenException(SDMSException):
 class BusinessValidationException(SDMSException):
     status_code = 422
     error_code = "BUSINESS_VALIDATION"
+
+class AuthenticationException(SDMSException):
+    """401 : on ne sait pas qui vous êtes."""
+    status_code = 401
+    error_code = "UNAUTHORIZED"
+
+
+class ServiceUnavailableException(SDMSException):
+    """503 : un service extérieur (Groq) est indisponible."""
+    status_code = 503
+    error_code = "SERVICE_UNAVAILABLE"

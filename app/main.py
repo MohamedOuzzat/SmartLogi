@@ -10,6 +10,8 @@ from app.modules.destinataires.router import router as destinataires_router
 from app.modules.livreurs.router import router as livreurs_crud_router
 from app.modules.zones.router import router as zones_router
 from app.modules.auth.router import router as auth_router
+from app.modules.chatbot.router import router as chatbot_router
+from app.modules.utilisateur.router import router as utilisateurs_router
 
 setup_logging()
 
@@ -21,6 +23,9 @@ app = FastAPI(
 
 register_exception_handlers(app)
 app.include_router(auth_router)
+app.include_router(chatbot_router)
+app.include_router(utilisateurs_router)
+
 
 for r in (
     zones_router,

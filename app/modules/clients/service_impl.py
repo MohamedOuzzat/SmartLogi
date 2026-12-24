@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.core.database import transaction
 from app.core.pagination import PageParams, paginate
 from app.modules.colis.service import ColisUsageService
-from app.modules.clients.exceptions import EmailAlreadyUsed, ClientInUse, ClientNotFound
+from app.modules.clients.exceptions import ClientHasAccount, EmailAlreadyUsed, ClientInUse, ClientNotFound
 from app.modules.clients.mapper import ClientMapper
 from app.modules.clients.models import ClientExpediteur
 from app.modules.clients.repository import ClientRepository
@@ -50,6 +50,8 @@ class ClientExpediteurServiceImpl(ClientExpediteurService):
 
     def delete(self, entity_id: int) -> None:
         entity = self.get(entity_id)
+        if entity.compte is not None:
+            raise ClientHasAccount(entity.id)
         if self.colis_usage.exists_for_client(entity.id):
             raise ClientInUse(entity.id)
         with transaction(self.db):

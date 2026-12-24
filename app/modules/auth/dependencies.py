@@ -1,36 +1,73 @@
 import jwt
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, Path
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
+
 from app.core.database import get_db
+from app.core.exceptions import AuthenticationException, ForbiddenException
 from app.core.security import decode_token
-from app.modules.user.models import User
+from app.modules.utilisateur.models import RoleUtilisateur, Utilisateur
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login", auto_error=False)
 
-def current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> User:
+
+def current_user(token: str | None = Depends(oauth2_scheme),
+                 db: Session = Depends(get_db)) -> Utilisateur:
+    if not token:
+        raise AuthenticationException("Authentification requise")
     try:
-        data = decode_token(token)
-    except jwt.PyJWTError:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Token invalide ou expiré")
-    user = db.get(User, int(data["sub"]))
-    if not user:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Utilisateur introuvable")
+        user_id = int(decode_token(token)["sub"])
+    except (jwt.PyJWTError, KeyError, ValueError):
+        raise AuthenticationException("Jeton invalide ou expiré")
+    user = db.get(Utilisateur, user_id)      # relu en base à chaque requête
+    if user is None:
+        raise AuthenticationException("Compte introuvable")
     return user
 
-def require_roles(*roles: str):
-    def checker(user: User = Depends(current_user)) -> User:
-        if user.role not in roles:
-            raise HTTPException(status.HTTP_403_FORBIDDEN, "Rôle non autorisé")
+
+def require_roles(*roles: RoleUtilisateur | str):
+    wanted = {RoleUtilisateur(r) for r in roles}
+    def checker(user: Utilisateur = Depends(current_user)) -> Utilisateur:
+        if user.role not in wanted:
+            raise ForbiddenException("Rôle non autorisé")
         return user
     return checker
 
-def own_client_or_manager(client_id: int, user: User = Depends(current_user)) -> User:
-    if user.role == "GESTIONNAIRE" or (user.role == "CLIENT" and user.client_id == client_id):
-        return user
-    raise HTTPException(status.HTTP_403_FORBIDDEN, "Ce n'est pas votre fiche")
 
-def own_livreur_or_manager(livreur_id: int, user: User = Depends(current_user)) -> User:
-    if user.role == "GESTIONNAIRE" or (user.role == "LIVREUR" and user.livreur_id == livreur_id):
+get_gestionnaire = require_roles("GESTIONNAIRE")
+get_gestionnaire_ou_client = require_roles("GESTIONNAIRE", "CLIENT")
+
+
+def get_livreur_proprietaire(livreur_id: int = Path(...),
+                             user: Utilisateur = Depends(current_user)) -> Utilisateur:
+    if user.role != RoleUtilisateur.LIVREUR:
+        raise ForbiddenException("Réservé aux livreurs")
+    if user.id_livreur != livreur_id:
+        raise ForbiddenException("Ce n'est pas votre fiche")
+    return user
+
+
+def get_client_proprietaire(client_id: int = Path(...),
+                            user: Utilisateur = Depends(current_user)) -> Utilisateur:
+    if user.role != RoleUtilisateur.CLIENT:
+        raise ForbiddenException("Réservé aux clients")
+    if user.id_client_expediteur != client_id:
+        raise ForbiddenException("Ce n'est pas votre fiche")
+    return user
+
+def own_client_or_manager(client_id: int = Path(...),
+                          user: Utilisateur = Depends(current_user)) -> Utilisateur:
+    if user.role == RoleUtilisateur.GESTIONNAIRE:
         return user
-    raise HTTPException(status.HTTP_403_FORBIDDEN, "Ce n'est pas votre fiche")
+    if user.role == RoleUtilisateur.CLIENT and user.id_client_expediteur == client_id:
+        return user
+    raise ForbiddenException("Ce n'est pas votre fiche")
+
+
+def own_livreur_or_manager(livreur_id: int = Path(...),
+                           user: Utilisateur = Depends(current_user)) -> Utilisateur:
+    if user.role == RoleUtilisateur.GESTIONNAIRE:
+        return user
+    if user.role == RoleUtilisateur.LIVREUR and user.id_livreur == livreur_id:
+        return user
+    raise ForbiddenException("Ce n'est pas votre fiche")
