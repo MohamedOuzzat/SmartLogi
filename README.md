@@ -140,20 +140,18 @@ Un compte `CLIENT` porte `id_client_expediteur` à la place. Un compte `GESTIONN
 
 ## Tests
 
-1. Créer la base `smartlogi_test` (voir Configuration).
-2. Lancer :
+Les tests utilisent une base SQLite en mémoire (voir `tests/conftest.py`) : la base de travail n'est jamais touchée. Aucun accès Internet n'est nécessaire : le chatbot est testé avec un faux modèle (`monkeypatch` sur `demander`), Groq n'est jamais appelé.
 
 ```powershell
-pytest                 # 12 tests, sans Internet
+pytest -q              # 8 tests
 pytest --cov=app       # avec la couverture
 ```
 
-Les tests utilisent la base `smartlogi_test` (URL fabriquée à partir de `DATABASE_URL`, jamais la base de travail), la vident avant chaque test et remplacent Groq par un faux modèle (`app.dependency_overrides[get_client_ia]`).
+- `tests/test_securite.py` (4) : 401 sans jeton, 403 livreur sur la liste des utilisateurs, 403 client sur la fiche d'un autre, 200 gestionnaire.
+- `tests/test_chatbot.py` (3) : 200 avec un faux modèle, 503 quand le modèle est indisponible, route publique (pas de 401 sans jeton).
+- `tests/test_utilisateurs.py` (1) : `POST /utilisateurs` 201, puis 409 pour un second compte sur la même fiche.
 
-- Tests obligatoires : mot de passe haché (unitaire), `construire_contexte` sans donnée personnelle (unitaire), connexion 200 + jeton, route de gestion sans jeton 401, livreur sur la route d'un autre 403 (et 200 sur la sienne), chatbot 503 quand le modèle est en panne.
-- Tests en plus : même message pour mauvais mot de passe et email inconnu, client sur une route de gestion 403, cycle suivi public + chatbot sans donnée personnelle, affectation hors zone 422, règles de gestion des comptes, jeton d'un compte supprimé refusé.
-
-**Couverture obtenue : 78 %** (`pytest --cov=app`, mesurée sur la machine de développement ; à refaire sur ta machine).
+La couverture n'a pas été mesurée : lancer `pytest --cov=app` pour l'obtenir.
 
 ## Chatbot : recette
 
