@@ -3,6 +3,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.core.schemas import PatchModel
+
 from app.modules.colis.enums import PrioriteColis, StatutColis
 
 
@@ -15,7 +17,7 @@ class ColisCreate(BaseModel):
     zone_id: int
 
 
-class ColisUpdate(BaseModel):
+class ColisUpdate(PatchModel):
     """No statut, numero_suivi, client or date_creation here: they cannot be updated."""
     model_config = ConfigDict(extra="forbid")
 

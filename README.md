@@ -122,9 +122,44 @@ uvicorn app.main:app --reload
 - ReDoc : http://127.0.0.1:8000/redoc
 - Santé : http://127.0.0.1:8000/health
 
+## Interface web (Next.js)
+
+Dossier `frontend/` (Next.js 16, React, TypeScript). Prérequis : Node.js 20.9+.
+
+Terminal 1, à la racine (API) :
+
+```powershell
+.venv\Scripts\python -m uvicorn app.main:app --reload
+```
+
+Terminal 2 (interface) :
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Ouvrir http://localhost:3000. Si l'API n'est pas sur `http://127.0.0.1:8000`, copier `frontend/.env.example` en `frontend/.env.local` et changer `API_URL`.
+
+| Qui | Écrans |
+|---|---|
+| Public | accueil, suivi d'un colis, assistant (chatbot) |
+| Gestionnaire | tableau de bord, colis (filtres, détail, affectation, historique), zones, livreurs, clients, destinataires, comptes |
+| Livreur | tournée par priorité, changement de statut, preuve de livraison |
+| Client | ses colis, nouvel envoi en 3 étapes |
+
+Le jeton JWT est gardé dans un cookie `httpOnly` ; le navigateur passe par un proxy Next.js, donc l'API n'a pas besoin de CORS.
+
+Démarrage en une commande (ouvre les deux serveurs dans deux fenêtres) :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start.ps1
+```
+
 ## Premier gestionnaire et comptes
 
-Il n'y a pas d'inscription libre. Après `alembic upgrade head`, créer le premier gestionnaire (le mot de passe est demandé au clavier, deux fois, 8 caractères minimum et 72 octets maximum) :
+L'inscription libre (`POST /auth/register`, page `/signup`) crée uniquement des comptes `CLIENT`. Les comptes gestionnaire et livreur restent créés par un gestionnaire. Après `alembic upgrade head`, créer le premier gestionnaire (le mot de passe est demandé au clavier, deux fois, 8 caractères minimum et 72 octets maximum) :
 
 ```powershell
 python -m app.scripts.creer_gestionnaire --email admin@smartlogi.ma
@@ -143,12 +178,12 @@ Un compte `CLIENT` porte `id_client_expediteur` à la place. Un compte `GESTIONN
 Les tests utilisent une base SQLite en mémoire (voir `tests/conftest.py`) : la base de travail n'est jamais touchée. Aucun accès Internet n'est nécessaire : le chatbot est testé avec un faux modèle (`monkeypatch` sur `demander`), Groq n'est jamais appelé.
 
 ```powershell
-pytest -q              # 8 tests
+pytest -q              # 10 tests
 pytest --cov=app       # avec la couverture
 ```
 
 - `tests/test_securite.py` (4) : 401 sans jeton, 403 livreur sur la liste des utilisateurs, 403 client sur la fiche d'un autre, 200 gestionnaire.
-- `tests/test_chatbot.py` (3) : 200 avec un faux modèle, 503 quand le modèle est indisponible, route publique (pas de 401 sans jeton).
+- `tests/test_chatbot.py` (3) : 200 avec un faux modèle (sans jeton), 503 quand le modèle est indisponible, 404 sur un numéro inconnu sans appel au modèle.
 - `tests/test_utilisateurs.py` (1) : `POST /utilisateurs` 201, puis 409 pour un second compte sur la même fiche.
 
 La couverture n'a pas été mesurée : lancer `pytest --cov=app` pour l'obtenir.
@@ -182,7 +217,7 @@ Panne : avec une fausse clé dans `.env` (application relancée), la même quest
 | Livreur (sa fiche) | `GET /livreurs/{id}/colis`, `PATCH /livreurs/{id}/colis/{colis_id}/statut`, `PUT /livreurs/{id}/colis/{colis_id}/preuve` |
 | Destinataire (public) | `GET /suivi/{numero_suivi}` (statut et date de chaque étape), `POST /chatbot/messages` |
 
-Seules trois routes sont publiques : `POST /auth/login`, `GET /suivi/{numero_suivi}` et `POST /chatbot/messages`.
+Seules quatre routes sont publiques : `POST /auth/register`, `POST /auth/login`, `GET /suivi/{numero_suivi}` et `POST /chatbot/messages`.
 
 ### Codes d'erreur
 

@@ -2,13 +2,13 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
 
-from app.modules.auth.dependencies import current_user, require_roles
+from app.modules.auth.dependencies import get_gestionnaire_ou_client, require_roles
 from app.core.pagination import Page, PageParams, build_page, page_params
 from app.modules.zones.dependencies import ZoneServiceDep
 from app.modules.zones.mapper import ZoneMapper
 from app.modules.zones.schemas import ZoneCreate, ZoneResponse, ZoneUpdate
 
-router = APIRouter(prefix="/zones", tags=["Zones"], dependencies=[Depends(current_user)])
+router = APIRouter(prefix="/zones", tags=["Zones"])
 
 
 @router.post("", response_model=ZoneResponse, status_code=status.HTTP_201_CREATED,
@@ -17,7 +17,8 @@ def create_zone(data: ZoneCreate, service: ZoneServiceDep):
     return ZoneMapper.to_response(service.create(data))
 
 
-@router.get("", response_model=Page[ZoneResponse])
+@router.get("", response_model=Page[ZoneResponse],
+            dependencies=[Depends(get_gestionnaire_ou_client)])
 def list_zones(
     service: ZoneServiceDep,
     params: Annotated[PageParams, Depends(page_params)],
@@ -27,7 +28,8 @@ def list_zones(
     return build_page([ZoneMapper.to_response(z) for z in items], total, params)
 
 
-@router.get("/{zone_id}", response_model=ZoneResponse)
+@router.get("/{zone_id}", response_model=ZoneResponse,
+            dependencies=[Depends(get_gestionnaire_ou_client)])
 def get_zone(zone_id: int, service: ZoneServiceDep):
     return ZoneMapper.to_response(service.get(zone_id))
 

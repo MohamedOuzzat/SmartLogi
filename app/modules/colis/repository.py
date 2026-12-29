@@ -35,15 +35,15 @@ class ColisRepository:
         stmt = select(Colis)
         if statut:
             stmt = stmt.where(Colis.statut == statut)
-        if zone_id:
+        if zone_id is not None:
             stmt = stmt.where(Colis.zone_id == zone_id)
         if ville:
             stmt = stmt.where(Colis.ville_destination.ilike(f"%{ville}%"))
         if priorite:
             stmt = stmt.where(Colis.priorite == priorite)
-        if livreur_id:
+        if livreur_id is not None:
             stmt = stmt.where(Colis.livreur_id == livreur_id)
-        if client_id:
+        if client_id is not None:
             stmt = stmt.where(Colis.client_expediteur_id == client_id)
         if keyword:
             like = f"%{keyword}%"

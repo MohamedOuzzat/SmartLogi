@@ -1,5 +1,7 @@
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.core.schemas import PatchModel
+
 PHONE = r"^(\+212|0)[5-7]\d{8}$"
 
 
@@ -11,7 +13,7 @@ class LivreurCreate(BaseModel):
     zone_id: int
 
 
-class LivreurUpdate(BaseModel):
+class LivreurUpdate(PatchModel):
     nom: str | None = Field(default=None, min_length=2, max_length=100)
     prenom: str | None = Field(default=None, min_length=2, max_length=100)
     telephone: str | None = Field(default=None, pattern=PHONE)

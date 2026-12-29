@@ -6,8 +6,6 @@ import app.models  # noqa: F401  (registers every table)
 from app.core.database import SessionLocal
 from app.core.security import hash_password
 from app.modules.utilisateur.models import RoleUtilisateur, Utilisateur
-"admin email : admin@smartlogi.ma"
-"password : Bayern 2003"
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Create a GESTIONNAIRE account")

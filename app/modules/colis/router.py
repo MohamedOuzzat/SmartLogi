@@ -1,7 +1,6 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Query, UploadFile, status
-from fastapi import Depends
 from app.modules.auth.dependencies import own_client_or_manager, own_livreur_or_manager, require_roles
 from app.core.pagination import Page, PageParams, build_page, page_params
 from app.modules.colis.dependencies import ColisServiceDep
@@ -33,6 +32,7 @@ def create_colis(client_id: int, data: ColisCreate, service: ColisServiceDep):
 @clients_router.get("", response_model=Page[ColisResponse])
 def list_client_colis(client_id: int, service: ColisServiceDep, params: PageDep,
                       statut: StatutColis | None = None):
+    service.clients.get(client_id)
     items, total = service.search(params, client_id=client_id, statut=statut)
     return build_page([ColisMapper.to_response(c) for c in items], total, params)
 
@@ -55,12 +55,13 @@ livreurs_router = APIRouter(prefix="/livreurs/{livreur_id}/colis", tags=["Livreu
 def list_livreur_colis(livreur_id: int, service: ColisServiceDep, params: PageDep,
                        priorite: PrioriteColis | None = None, zone_id: int | None = None,
                        ville: str | None = None):
+    service.livreurs.get(livreur_id)
     items, total = service.search(params, livreur_id=livreur_id, priorite=priorite,
                                   zone_id=zone_id, ville=ville)
     return build_page([ColisMapper.to_response(c) for c in items], total, params)
 
 
-@livreurs_router.post("/{colis_id}/statut", response_model=ColisResponse)
+@livreurs_router.patch("/{colis_id}/statut", response_model=ColisResponse)
 def advance_status(livreur_id: int, colis_id: int, service: ColisServiceDep,
                    body: StatutUpdate | None = None):
     commentaire = body.commentaire if body else None

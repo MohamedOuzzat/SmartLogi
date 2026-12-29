@@ -1,37 +1,44 @@
-from fastapi import HTTPException
+import pytest
 
-from app.modules.chatbot import router as chatbot_router
+from app.main import app
+from app.modules.chatbot.client_ia import ChatbotIndisponible, ClientIA, get_client_ia
 
 QUESTION = {"question": "Où en est mon colis ?"}
 
 
-def test_200_reponse_du_faux_modele(client, monkeypatch):
-    """Le modèle est remplacé par un faux : Groq n'est jamais appelé."""
-    appels = []
+class FauxModele(ClientIA):
+    def __init__(self, panne=False):
+        self.appels, self.panne = [], panne
 
-    def faux_modele(systeme, question):
-        appels.append(question)
+    def envoyer(self, messages):
+        self.appels.append(messages)
+        if self.panne:
+            raise ChatbotIndisponible()
         return "Votre colis est en route."
 
-    monkeypatch.setattr(chatbot_router, "demander", faux_modele)
-    r = client.post("/chatbot/messages", json=QUESTION)
+
+@pytest.fixture()
+def modele(client):
+    faux = FauxModele()
+    app.dependency_overrides[get_client_ia] = lambda: faux
+    return faux
+
+
+def test_200_reponse_du_faux_modele(client, modele):
+    r = client.post("/chatbot/messages", json=QUESTION)   # public : aucun jeton
     assert r.status_code == 200
     assert r.json() == {"reponse": "Votre colis est en route."}
-    assert appels == [QUESTION["question"]]
+    assert modele.appels[0][-1] == {"role": "user", "content": QUESTION["question"]}
 
 
-def test_503_modele_indisponible(client, monkeypatch):
-    """Si le modèle est en panne, l'API répond 503."""
-    def modele_en_panne(systeme, question):
-        raise HTTPException(503, "Chatbot indisponible")
-
-    monkeypatch.setattr(chatbot_router, "demander", modele_en_panne)
+def test_503_modele_indisponible(client, modele):
+    modele.panne = True
     r = client.post("/chatbot/messages", json=QUESTION)
     assert r.status_code == 503
+    assert r.json()["error"] == "SERVICE_UNAVAILABLE"
 
 
-def test_chatbot_public_sans_token(client, monkeypatch):
-    """La route chatbot est publique (aucun token requis) : pas de 401."""
-    monkeypatch.setattr(chatbot_router, "demander", lambda s, q: "ok")
-    r = client.post("/chatbot/messages", json=QUESTION)
-    assert r.status_code != 401
+def test_404_numero_inconnu_sans_appel_au_modele(client, modele):
+    r = client.post("/chatbot/messages", json={**QUESTION, "numero_suivi": "SL-0000-000000"})
+    assert r.status_code == 404
+    assert modele.appels == []

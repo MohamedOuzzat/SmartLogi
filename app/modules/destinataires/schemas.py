@@ -1,5 +1,7 @@
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
+from app.core.schemas import PatchModel
+
 PHONE = r"^(\+212|0)[5-7]\d{8}$"
 
 
@@ -11,7 +13,7 @@ class DestinataireCreate(BaseModel):
     adresse: str = Field(min_length=3, max_length=255)
 
 
-class DestinataireUpdate(BaseModel):
+class DestinataireUpdate(PatchModel):
     nom: str | None = Field(default=None, min_length=2, max_length=100)
     prenom: str | None = Field(default=None, min_length=2, max_length=100)
     email: EmailStr | None = None

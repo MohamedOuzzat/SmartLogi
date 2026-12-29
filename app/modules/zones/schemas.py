@@ -1,12 +1,14 @@
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.core.schemas import PatchModel
+
 
 class ZoneCreate(BaseModel):
     nom: str = Field(min_length=2, max_length=100)
     code_postal: str = Field(pattern=r"^\d{5}$")
 
 
-class ZoneUpdate(BaseModel):
+class ZoneUpdate(PatchModel):
     nom: str | None = Field(default=None, min_length=2, max_length=100)
     code_postal: str | None = Field(default=None, pattern=r"^\d{5}$")
 

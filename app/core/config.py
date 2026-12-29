@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
     GROQ_API_KEY: str = ""
     GROQ_MODEL: str = "openai/gpt-oss-20b"
+    GROQ_TIMEOUT_SECONDS: int = 15
 
 
 settings = Settings()
