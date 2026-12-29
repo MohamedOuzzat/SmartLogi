@@ -9,7 +9,7 @@ const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--display" 
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--body" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--mono" });
 
-export const metadata: Metadata = { title: "SmartLogi · Livraison suivie de bout en bout", description: "Gestion et suivi de colis." };
+export const metadata: Metadata = { title: "LogiFlow · Livraison suivie de bout en bout", description: "Gestion et suivi de colis." };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

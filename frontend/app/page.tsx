@@ -34,7 +34,7 @@ export default function Home() {
           {ROLES.map(([t, d], i) => { const Art = [Van, Scooter, Truck][i]; return <article key={t}><Art /><span className="mono">0{i + 1}</span><h2>{t}</h2><p>{d}</p></article>; })}
         </section>
       </main>
-      <footer className="muted">SmartLogi · Smart Delivery Management System</footer>
+      <footer className="muted">LogiFlow · Smart Delivery Management System</footer>
     </div>
   );
 }

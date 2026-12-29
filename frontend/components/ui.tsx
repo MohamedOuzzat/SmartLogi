@@ -11,7 +11,7 @@ export function Logo({ href = "/" }: { href?: string }) {
         <path d="M16 1l4.4 6.6L28 4l-3.6 7.6L31 16l-6.6 4.4L28 28l-7.600-3.6L16 31l-4.400-6.600L4 28l3.600-7.600L1 16l6.600-4.400L4 4l7.6 3.6z" fill="var(--signal)" />
         <circle cx="16" cy="16" r="5" fill="var(--paper)" />
       </svg>
-      <span>SmartLogi</span>
+      <span>LogiFlow</span>
     </Link>
   );
 }

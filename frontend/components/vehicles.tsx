@@ -17,7 +17,7 @@ export function Truck() {
     <svg viewBox="0 0 260 140" role="img" aria-label="Camion de livraison">
       <rect x="6" y="20" width="158" height="86" rx="8" fill="var(--signal)" />
       <path d="M22 38h126M22 88h126" stroke="#fff" strokeOpacity=".35" strokeWidth="3" />
-      <text x="85" y="71" textAnchor="middle" fill="#fff" fontSize="22" fontWeight="800" fontFamily="var(--display)">SmartLogi</text>
+      <text x="85" y="71" textAnchor="middle" fill="#fff" fontSize="22" fontWeight="800" fontFamily="var(--display)">LogiFlow</text>
       <path d="M170 46h44c6 0 10 2 13 7l19 27c2 3 3 6 3 10v16h-79z" fill="#e8ebf5" />
       <path d="M181 55h30c3 0 5 1 7 4l14 21h-51z" fill="#3b4a7a" />
       <rect x="240" y="88" width="10" height="9" rx="3" fill="#ffd166" />

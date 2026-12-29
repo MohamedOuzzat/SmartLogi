@@ -38,9 +38,9 @@ export function Chat() {
   return (
     <>
       {open && (
-        <section className="chat" aria-label="Assistant SmartLogi" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
+        <section className="chat" aria-label="Assistant LogiFlow" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
           <header>
-            <div><strong>Assistant SmartLogi</strong><small>Aucune donnée personnelle n&apos;est transmise</small></div>
+            <div><strong>Assistant LogiFlow</strong><small>Aucune donnée personnelle n&apos;est transmise</small></div>
             <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Fermer">✕</button>
           </header>
           <div className="chat-log" aria-live="polite">
